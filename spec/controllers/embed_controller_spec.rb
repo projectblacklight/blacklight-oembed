@@ -28,6 +28,14 @@ describe Blacklight::Oembed::EmbedController do
       expect(json["html"]).to be_blank
     end
 
+    it "gracefully fails when the provider responds with an error status" do
+      allow(OEmbed::Providers).to receive(:get).and_raise(OEmbed::UnknownResponse, 400)
+      get :show, params: { url: 'http://some/uri' }
+      expect(response.status).to eq 400
+      json = JSON.parse(response.body)
+      expect(json["html"]).to be_blank
+    end
+
     it 'passes along configured additional keys' do
       allow(OEmbed::Providers).to receive(:get).with('http://some/uri', { canvas_index: '5' }).and_return oembed_obj
       get :show, params: { url: 'http://some/uri', canvas_index: '5' }
