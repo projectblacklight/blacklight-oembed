@@ -1,0 +1,7 @@
+{
+  "database": "dolt",
+  "backend": "dolt",
+  "dolt_mode": "proxied-server",
+  "dolt_database": "bo",
+  "project_id": "2c62bda0-2a86-4132-9263-e73e016bf0b4"
+}
